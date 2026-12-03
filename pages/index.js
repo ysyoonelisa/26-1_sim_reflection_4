@@ -2,6 +2,15 @@
 import { useState, useEffect, useRef } from "react";
 import Head from "next/head";
 
+// AI 응답의 **굵게** 표시를 실제 굵은 글씨로 바꿔 보여줌 (별표가 그대로 보이지 않도록)
+function renderBold(text) {
+  if (typeof text !== "string") return text;
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((p, i) =>
+    /^\*\*[^*\n]+\*\*$/.test(p) ? <strong key={i}>{p.slice(2, -2)}</strong> : p.replace(/\*\*/g, "")
+  );
+}
+
+
 // ─── System Prompt (v5 — 시간 우선 + 균등 배분 + 20턴 목표) ───
 const SYSTEM_PROMPT = `당신은 간호학 1학년 학생입니다. 선배가 방금 시뮬레이션을 마쳤습니다. 선배에게 다음 4개 영역에 대해 순서대로 질문하며 배우세요.
 
@@ -650,7 +659,7 @@ export default function Home() {
               {showBadge && (<div style={{ textAlign: "center", margin: "8px 0 12px" }}><span style={{ fontSize: 12, fontWeight: 600, color: c.pri, background: c.priL, padding: "4px 14px", borderRadius: 20, border: "1px solid #C8DEC8" }}>{AREAS.find(a => a.id === msg.area)?.icon} 영역 {msg.area}: {AREAS.find(a => a.id === msg.area)?.name}</span></div>)}
               <div style={{ display: "flex", justifyContent: isU ? "flex-end" : "flex-start", alignItems: "flex-end", gap: 8 }}>
                 {!isU && <div style={{ width: 32, height: 32, borderRadius: 10, background: c.priL, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>🧑‍🎓</div>}
-                <div style={{ maxWidth: "75%", padding: "12px 16px", borderRadius: isU ? "16px 16px 4px 16px" : "16px 16px 16px 4px", background: isU ? c.pri : c.card, color: isU ? "#fff" : c.txt, fontSize: 14, lineHeight: 1.65, boxShadow: c.sh, border: isU ? "none" : `1px solid ${c.bdr}`, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{msg.content}</div>
+                <div style={{ maxWidth: "75%", padding: "12px 16px", borderRadius: isU ? "16px 16px 4px 16px" : "16px 16px 16px 4px", background: isU ? c.pri : c.card, color: isU ? "#fff" : c.txt, fontSize: 14, lineHeight: 1.65, boxShadow: c.sh, border: isU ? "none" : `1px solid ${c.bdr}`, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{isU ? msg.content : renderBold(msg.content)}</div>
               </div>
             </div>);
           })}
@@ -659,7 +668,7 @@ export default function Home() {
             <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
               <div style={{ width: 32, height: 32, borderRadius: 10, background: c.priL, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>🧑‍🎓</div>
               <div style={{ maxWidth: "75%", padding: "12px 16px", borderRadius: "16px 16px 16px 4px", background: c.card, color: c.txt, fontSize: 14, lineHeight: 1.65, boxShadow: c.sh, border: `1px solid ${c.bdr}`, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
-                {cleanStreamingText(streamingText)}
+                {renderBold(cleanStreamingText(streamingText))}
                 <span style={{ display: "inline-block", width: 2, height: 16, background: c.pri, marginLeft: 2, animation: "blink 1s step-end infinite", verticalAlign: "text-bottom" }} />
               </div>
             </div>

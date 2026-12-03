@@ -17,9 +17,8 @@ export default async function handler(req, res) {
           'anthropic-version': '2023-06-01',
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-6',
-          max_tokens: 1000,
-          temperature: 0.3,
+          model: 'claude-opus-5-5',
+          max_tokens: 4000,
           system,
           messages,
           stream: true,
@@ -81,9 +80,8 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
-        temperature: 0.3,
+        model: 'claude-opus-5-5',
+        max_tokens: 4000,
         system,
         messages,
       }),
